@@ -1,0 +1,4 @@
+load_from:
+  - python_package:
+      package_name: github_pipeline
+      location_name: github_pipeline

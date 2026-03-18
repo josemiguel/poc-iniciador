@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "github-mcp-server"
+version = "0.1.0"
+description = "MCP server exposing query_source and query_ontology tools for Claude"
+requires-python = ">=3.11"
+dependencies = [
+    "fastmcp>=2.0",
+    "asyncpg>=0.29",
+    "qdrant-client>=1.9",
+    "neo4j>=5.20",
+    "sentence-transformers>=2.7",
+    "pydantic>=2.7",
+    "python-dotenv>=1.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["mcp_server*"]
+
+[project.scripts]
+mcp-server = "mcp_server.server:main"

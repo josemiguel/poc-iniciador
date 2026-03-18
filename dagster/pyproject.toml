@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "github-pipeline"
+version = "0.1.0"
+description = "Dagster pipeline for GitHub data ingestion"
+requires-python = ">=3.11"
+dependencies = [
+    "dagster>=1.9.0",
+    "dagster-webserver>=1.9.0",
+    "psycopg2-binary>=2.9",
+    "qdrant-client>=1.9",
+    "neo4j>=5.20",
+    "sentence-transformers>=2.7",
+    "requests>=2.32",
+    "pydantic>=2.7",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "dagster-webserver>=1.9.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["github_pipeline*"]
+
+[tool.dagster]
+module_name = "github_pipeline.definitions"

@@ -1,0 +1,47 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dagster-webserver",
+      "runtimeExecutable": "docker",
+      "runtimeArgs": ["compose", "up", "dagster-webserver", "dagster-daemon", "postgres", "qdrant", "neo4j"],
+      "port": 3000
+    },
+    {
+      "name": "mcp-server (HTTP)",
+      "runtimeExecutable": "docker",
+      "runtimeArgs": ["compose", "up", "mcp-server"],
+      "port": 8000
+    },
+    {
+      "name": "postgres",
+      "runtimeExecutable": "docker",
+      "runtimeArgs": ["compose", "up", "postgres"],
+      "port": 5432
+    },
+    {
+      "name": "qdrant",
+      "runtimeExecutable": "docker",
+      "runtimeArgs": ["compose", "up", "qdrant"],
+      "port": 6333
+    },
+    {
+      "name": "neo4j",
+      "runtimeExecutable": "docker",
+      "runtimeArgs": ["compose", "up", "neo4j"],
+      "port": 7474
+    },
+    {
+      "name": "all services",
+      "runtimeExecutable": "docker",
+      "runtimeArgs": ["compose", "up", "-d"],
+      "port": 3000
+    },
+    {
+      "name": "mcp-server (stdio, local)",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "mcp_server.server"],
+      "port": null
+    }
+  ]
+}
