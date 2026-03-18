@@ -48,12 +48,12 @@ def create_qdrant_collections(
     group_name="embeddings",
     description="Embed repository name+description and upsert into Qdrant.",
     compute_kind="qdrant",
+    deps=[create_qdrant_collections],
 )
 def upsert_repo_embeddings(
     context,
     qdrant: QdrantResource,
     upsert_repositories: list[GitHubRepository],
-    create_qdrant_collections: None,
 ) -> None:
     if not upsert_repositories:
         context.log.info("No repositories to embed.")
@@ -89,12 +89,12 @@ def upsert_repo_embeddings(
     group_name="embeddings",
     description="Embed commit messages and upsert into Qdrant.",
     compute_kind="qdrant",
+    deps=[create_qdrant_collections],
 )
 def upsert_commit_embeddings(
     context,
     qdrant: QdrantResource,
     upsert_commits: list[GitHubCommit],
-    create_qdrant_collections: None,
 ) -> None:
     if not upsert_commits:
         context.log.info("No commits to embed.")
@@ -130,12 +130,12 @@ def upsert_commit_embeddings(
     group_name="embeddings",
     description="Embed user login+bio and upsert into Qdrant.",
     compute_kind="qdrant",
+    deps=[create_qdrant_collections],
 )
 def upsert_user_embeddings(
     context,
     qdrant: QdrantResource,
     upsert_users: list[GitHubUser],
-    create_qdrant_collections: None,
 ) -> None:
     if not upsert_users:
         context.log.info("No users to embed.")

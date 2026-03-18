@@ -46,11 +46,11 @@ def setup_neo4j_schema(
     group_name="neo4j",
     description="Create/merge User, Repository, and Commit nodes in Neo4j.",
     compute_kind="neo4j",
+    deps=[setup_neo4j_schema],
 )
 def populate_neo4j_nodes(
     context,
     neo4j: Neo4jResource,
-    setup_neo4j_schema: None,
     upsert_users: list[GitHubUser],
     upsert_repositories: list[GitHubRepository],
     upsert_commits: list[GitHubCommit],
@@ -115,11 +115,11 @@ def populate_neo4j_nodes(
         "STORED_IN, HAS_EMBEDDING."
     ),
     compute_kind="neo4j",
+    deps=[populate_neo4j_nodes],
 )
 def populate_neo4j_relationships(
     context,
     neo4j: Neo4jResource,
-    populate_neo4j_nodes: None,
     upsert_users: list[GitHubUser],
     upsert_repositories: list[GitHubRepository],
     upsert_commits: list[GitHubCommit],

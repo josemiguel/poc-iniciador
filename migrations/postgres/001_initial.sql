@@ -33,7 +33,7 @@ CREATE TABLE IF NOT EXISTS repositories (
     forks_count         INTEGER       DEFAULT 0,
     open_issues_count   INTEGER       DEFAULT 0,
     topics              TEXT[]        DEFAULT '{}',
-    owner_id            BIGINT        REFERENCES users(id) ON DELETE SET NULL,
+    owner_id            BIGINT,
     default_branch      VARCHAR(255),
     created_at          TIMESTAMPTZ,
     updated_at          TIMESTAMPTZ,
