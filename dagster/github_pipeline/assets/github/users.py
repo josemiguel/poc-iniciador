@@ -1,7 +1,7 @@
 """Dagster asset: ingest GitHub org members."""
 from __future__ import annotations
 
-from dagster import AssetExecutionContext, asset
+from dagster import asset
 
 from github_pipeline.models.github import GitHubUser
 from github_pipeline.resources.github import GitHubResource
@@ -13,7 +13,7 @@ from github_pipeline.resources.github import GitHubResource
     compute_kind="github_api",
 )
 def github_users(
-    context: AssetExecutionContext,
+    context,
     github: GitHubResource,
 ) -> list[GitHubUser]:
     users = github.get_org_members()

@@ -11,7 +11,7 @@ WORKDIR /opt/dagster/app
 
 # Copy and install Python dependencies first (layer caching)
 COPY pyproject.toml .
-RUN pip install --no-cache-dir --upgrade pip && \
+RUN pip install --no-cache-dir --upgrade pip setuptools && \
     pip install --no-cache-dir -e ".[dev]"
 
 # Pre-download the embedding model to avoid cold-start latency
@@ -20,8 +20,9 @@ RUN python -c "from sentence_transformers import SentenceTransformer; SentenceTr
 # Copy application code
 COPY . .
 
-# Ensure the Dagster home directory exists
-RUN mkdir -p /opt/dagster/dagster_home
+# Ensure the Dagster home directory exists and copy config
+RUN mkdir -p /opt/dagster/dagster_home && \
+    cp /opt/dagster/app/dagster.yaml /opt/dagster/dagster_home/dagster.yaml
 
 ENV DAGSTER_HOME=/opt/dagster/dagster_home
 ENV PYTHONPATH=/opt/dagster/app

@@ -4,7 +4,7 @@ from __future__ import annotations
 import uuid
 from typing import Any
 
-from dagster import AssetExecutionContext, asset
+from dagster import asset
 from qdrant_client.models import PointStruct
 from sentence_transformers import SentenceTransformer
 
@@ -36,7 +36,7 @@ def _encode_batch(model: SentenceTransformer, texts: list[str]) -> list[list[flo
     compute_kind="qdrant",
 )
 def create_qdrant_collections(
-    context: AssetExecutionContext,
+    context,
     qdrant: QdrantResource,
 ) -> None:
     for collection in (COLLECTION_REPOS, COLLECTION_COMMITS, COLLECTION_USERS):
@@ -50,7 +50,7 @@ def create_qdrant_collections(
     compute_kind="qdrant",
 )
 def upsert_repo_embeddings(
-    context: AssetExecutionContext,
+    context,
     qdrant: QdrantResource,
     upsert_repositories: list[GitHubRepository],
     create_qdrant_collections: None,
@@ -91,7 +91,7 @@ def upsert_repo_embeddings(
     compute_kind="qdrant",
 )
 def upsert_commit_embeddings(
-    context: AssetExecutionContext,
+    context,
     qdrant: QdrantResource,
     upsert_commits: list[GitHubCommit],
     create_qdrant_collections: None,
@@ -132,7 +132,7 @@ def upsert_commit_embeddings(
     compute_kind="qdrant",
 )
 def upsert_user_embeddings(
-    context: AssetExecutionContext,
+    context,
     qdrant: QdrantResource,
     upsert_users: list[GitHubUser],
     create_qdrant_collections: None,

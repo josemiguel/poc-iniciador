@@ -4,7 +4,7 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-from dagster import AssetExecutionContext, asset
+from dagster import asset
 
 from github_pipeline.models.github import GitHubCommit, GitHubRepository, GitHubUser
 from github_pipeline.resources.neo4j import Neo4jResource
@@ -19,7 +19,7 @@ from github_pipeline.resources.neo4j import Neo4jResource
     compute_kind="neo4j",
 )
 def setup_neo4j_schema(
-    context: AssetExecutionContext,
+    context,
     neo4j: Neo4jResource,
 ) -> None:
     """Execute the Cypher schema file to set up constraints and DataSource nodes."""
@@ -48,7 +48,7 @@ def setup_neo4j_schema(
     compute_kind="neo4j",
 )
 def populate_neo4j_nodes(
-    context: AssetExecutionContext,
+    context,
     neo4j: Neo4jResource,
     setup_neo4j_schema: None,
     upsert_users: list[GitHubUser],
@@ -117,7 +117,7 @@ def populate_neo4j_nodes(
     compute_kind="neo4j",
 )
 def populate_neo4j_relationships(
-    context: AssetExecutionContext,
+    context,
     neo4j: Neo4jResource,
     populate_neo4j_nodes: None,
     upsert_users: list[GitHubUser],

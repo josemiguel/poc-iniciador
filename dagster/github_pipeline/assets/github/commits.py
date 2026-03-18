@@ -1,7 +1,7 @@
 """Dagster asset: ingest commits for all ingested repositories."""
 from __future__ import annotations
 
-from dagster import AssetExecutionContext, asset
+from dagster import asset
 
 from github_pipeline.models.github import GitHubCommit, GitHubRepository
 from github_pipeline.resources.github import GitHubResource
@@ -13,7 +13,7 @@ from github_pipeline.resources.github import GitHubResource
     compute_kind="github_api",
 )
 def github_commits(
-    context: AssetExecutionContext,
+    context,
     github: GitHubResource,
     github_repositories: list[GitHubRepository],
 ) -> list[GitHubCommit]:

@@ -65,7 +65,7 @@ def main() -> None:
     args = parser.parse_args()
 
     if args.transport == "http":
-        mcp.run(transport="streamable-http", port=args.port)
+        mcp.run(transport="streamable-http", host="0.0.0.0", port=args.port)
     else:
         mcp.run(transport="stdio")
 

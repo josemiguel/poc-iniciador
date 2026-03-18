@@ -1,7 +1,7 @@
 """Dagster assets: persist GitHub data into Postgres."""
 from __future__ import annotations
 
-from dagster import AssetExecutionContext, asset
+from dagster import asset
 
 from github_pipeline.models.github import GitHubCommit, GitHubRepository, GitHubUser
 from github_pipeline.resources.postgres import PostgresResource
@@ -13,7 +13,7 @@ from github_pipeline.resources.postgres import PostgresResource
     compute_kind="postgres",
 )
 def upsert_users(
-    context: AssetExecutionContext,
+    context,
     postgres: PostgresResource,
     github_users: list[GitHubUser],
 ) -> list[GitHubUser]:
@@ -28,7 +28,7 @@ def upsert_users(
     compute_kind="postgres",
 )
 def upsert_repositories(
-    context: AssetExecutionContext,
+    context,
     postgres: PostgresResource,
     github_repositories: list[GitHubRepository],
 ) -> list[GitHubRepository]:
@@ -43,7 +43,7 @@ def upsert_repositories(
     compute_kind="postgres",
 )
 def upsert_commits(
-    context: AssetExecutionContext,
+    context,
     postgres: PostgresResource,
     github_commits: list[GitHubCommit],
 ) -> list[GitHubCommit]:

@@ -5,7 +5,7 @@ RUN apt-get update && apt-get install -y gcc libpq-dev curl && rm -rf /var/lib/a
 WORKDIR /app
 
 COPY pyproject.toml .
-RUN pip install --no-cache-dir --upgrade pip && \
+RUN pip install --no-cache-dir --upgrade pip setuptools && \
     pip install --no-cache-dir -e .
 
 # Pre-download embedding model
